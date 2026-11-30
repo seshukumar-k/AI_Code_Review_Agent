@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from app.core.dependencies import get_db
 from app.models.repository import Repository
 from app.schemas.repository import RepositoryCreate
+from app.services.github_client import get_github_repository
 
 
 router = APIRouter(
@@ -58,3 +59,29 @@ def create_repository(
         "full_name": new_repository.full_name,
         "html_url": new_repository.html_url
     }
+@router.post("/connect/{owner}/{repo_name}")
+def connect_github_repository(
+    owner: str,
+    repo_name: str,
+    db: Session = Depends(get_db)
+):
+    full_name = f"{owner}/{repo_name}"
+
+    try:
+        repo_data = get_github_repository(full_name)
+    except Exception:
+        raise HTTPException(status_code=404, detail="GitHub repository not found")
+
+    existing = db.query(Repository).filter(
+        Repository.full_name == repo_data["full_name"]
+    ).first()
+
+    if existing:
+        return {"message": "Repository already connected", "id": existing.id}
+
+    new_repo = Repository(**repo_data)
+    db.add(new_repo)
+    db.commit()
+    db.refresh(new_repo)
+
+    return {"message": "GitHub repository connected", "id": new_repo.id}

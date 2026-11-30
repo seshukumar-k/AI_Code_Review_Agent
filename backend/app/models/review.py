@@ -1,3 +1,4 @@
+
 from sqlalchemy import Column, Integer, String, Text, DateTime, ForeignKey
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
@@ -13,8 +14,12 @@ class Review(Base):
     pull_request_id = Column(
         Integer,
         ForeignKey("pull_requests.id"),
-        nullable=False
+        nullable=True
     )
+
+    review_type = Column(String, default="github_pr", nullable=False)
+    filename = Column(String, nullable=True)
+    language = Column(String, nullable=True)
 
     status = Column(String, default="pending", nullable=False)
     summary = Column(Text, nullable=True)

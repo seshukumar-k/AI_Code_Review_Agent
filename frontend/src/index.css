@@ -1,0 +1,369 @@
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --border: #2e303a;
+    --code-bg: #1f2028;
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+.baby-robot-image {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 10px 25px rgba(160, 100, 255, 0.5));
+  z-index: 2;
+}
+
+.mascot-stage.reading .baby-robot-image {
+  animation: robotFloat 3s ease-in-out infinite;
+}
+
+.mascot-stage.moving .baby-robot-image {
+  animation: robotMove 1.2s ease-in-out infinite;
+}
+
+@keyframes robotFloat {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -10px);
+  }
+}
+
+@keyframes robotMove {
+  0%, 100% {
+    transform: translate(-55%, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate(-45%, -15px) rotate(4deg);
+  }
+}
+
+
+/* =========================================
+   REVORA AI — CUTE GHOST ANIMATION UPDATE
+========================================= */
+
+/* Remove the old orbit and running trail */
+.robot-orbit,
+.robot-trail {
+  display: none !important;
+}
+
+/* Gentle floating instead of running around */
+.robot-character {
+  left: 48%;
+  top: 15px;
+  animation: cute-ghost-float 3s ease-in-out infinite !important;
+  transform-origin: center bottom;
+}
+
+/* Softer ghost body inspired by your reference */
+.ghost-body {
+  width: 76px;
+  height: 84px;
+  left: 3px;
+  top: 7px;
+  border: 1px solid #eee9fa;
+  border-radius: 48% 48% 30% 30% / 35% 35% 25% 25%;
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #fffefe 55%,
+    #e9e2fa 100%
+  );
+  box-shadow:
+    inset -5px -6px 12px #b7a5df33,
+    inset 5px 5px 12px #ffffff,
+    0 7px 16px #a98ae955;
+}
+
+/* Cute wavy ghost bottom */
+.ghost-body::after {
+  height: 20px;
+  background: linear-gradient(
+    180deg,
+    #f6f2ff,
+    #e5dcf8
+  );
+  clip-path: polygon(
+    0 35%,
+    12% 10%,
+    25% 45%,
+    39% 12%,
+    53% 45%,
+    68% 10%,
+    82% 45%,
+    100% 12%,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* Bigger, softer eyes */
+.robot-eyes {
+  top: 34px;
+  left: 19px;
+  gap: 17px;
+}
+
+.robot-eyes span {
+  width: 8px;
+  height: 11px;
+  background: #28232f;
+  box-shadow: none;
+  animation: ghost-blink 4.5s ease-in-out infinite;
+}
+
+/* Sweet little smile */
+.robot-smile {
+  top: 50px;
+  left: 32px;
+  width: 12px;
+  height: 7px;
+  border-bottom: 2px solid #d77c82;
+}
+
+/* Pink cheeks */
+.robot-cheek {
+  top: 49px;
+  width: 10px;
+  height: 6px;
+  background: #f4a9b8;
+  opacity: .8;
+}
+
+/* Little hands gently moving */
+.ghost-hand {
+  top: 49px;
+  width: 13px;
+  height: 23px;
+  background: linear-gradient(145deg, #fff, #e8e1f8);
+}
+
+.ghost-hand-left {
+  animation: cute-left-wave 3s ease-in-out infinite !important;
+}
+
+.ghost-hand-right {
+  animation: cute-right-wave 3s ease-in-out infinite !important;
+}
+
+/* Legs stay soft and still */
+.ghost-leg {
+  top: 85px;
+  height: 17px;
+}
+
+/* Softer magical glow */
+.ghost-glow {
+  animation: ghost-aura 3s ease-in-out infinite;
+}
+
+.magic-spark {
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+/* Keep the speech bubble visible */
+.robot-greeting {
+  top: 18px;
+  right: -85px;
+  width: 220px;
+  min-height: auto;
+  padding: 13px 15px;
+  gap: 9px;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  animation: none !important;
+  border-radius: 15px;
+  background: linear-gradient(
+    145deg,
+    #332252,
+    #211735
+  );
+}
+
+/* Allow the complete message to appear */
+.greeting-message {
+  width: 100%;
+  min-height: auto;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+  color: #e3d8f5;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Remove the old typing animation */
+.typing-text {
+  width: auto;
+  max-width: 100%;
+  overflow: visible;
+  white-space: normal;
+  border: 0;
+  animation: none !important;
+}
+
+/* Gentle ghost movement */
+@keyframes cute-ghost-float {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+
+@keyframes cute-left-wave {
+  0%, 100% {
+    transform: rotate(25deg);
+  }
+  50% {
+    transform: rotate(-35deg);
+  }
+}
+
+@keyframes cute-right-wave {
+  0%, 100% {
+    transform: rotate(-25deg);
+  }
+  50% {
+    transform: rotate(35deg);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 720px) {
+  .robot-character {
+    left: 48%;
+  }
+
+  .robot-greeting {
+    right: -45px;
+    top: 0;
+    width: 195px;
+  }
+}
+
+@media (max-width: 420px) {
+  .robot-greeting {
+    right: -25px;
+    width: 180px;
+    padding: 10px;
+  }
+
+  .greeting-message {
+    font-size: 10px;
+  }
+}
