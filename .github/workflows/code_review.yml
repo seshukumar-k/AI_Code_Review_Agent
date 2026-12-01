@@ -7,6 +7,7 @@ on:
 permissions:
   contents: read
   pull-requests: write
+  issues: write
 
 jobs:
   code-review:
@@ -27,8 +28,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r ai-layer/requirements.txt
 
-      - name: Display pull request information
+      - name: Run AI Code Review
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          echo "AI Code Review Agent triggered successfully."
-          echo "Pull Request: ${{ github.event.pull_request.number }}"
-          echo "Title: ${{ github.event.pull_request.title }}"
+          cd ai-layer
+          python -m agent.analyzer
