@@ -1,5 +1,11 @@
+
 import os
+
+from dotenv import load_dotenv
 from anthropic import Anthropic
+
+
+load_dotenv()
 
 
 def review_pull_request_diff(diff_text):
@@ -7,12 +13,23 @@ def review_pull_request_diff(diff_text):
     Send Pull Request changes to Claude for AI code review.
     """
 
-    api_key = os.getenv("ANTHROPIC_API_KEY")
+    api_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
 
     if not api_key:
-        raise ValueError("ANTHROPIC_API_KEY is not configured.")
+        raise ValueError(
+            "ANTHROPIC_API_KEY is not configured."
+        )
 
-    model = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5")
+    if "\n" in api_key or "\r" in api_key:
+        raise ValueError(
+            "ANTHROPIC_API_KEY contains invalid newline characters. "
+            "Please update the GitHub repository secret."
+        )
+
+    model = os.getenv(
+        "ANTHROPIC_MODEL",
+        "claude-sonnet-5-5",
+    )
 
     client = Anthropic(api_key=api_key)
 
@@ -52,9 +69,9 @@ Return the review in readable Markdown format.
                     "<pull_request_diff>\n"
                     + diff_text
                     + "\n</pull_request_diff>"
-                )
+                ),
             }
-        ]
+        ],
     )
 
     review_text = "\n".join(
@@ -64,6 +81,8 @@ Return the review in readable Markdown format.
     ).strip()
 
     if not review_text:
-        raise ValueError("Claude returned an empty review.")
+        raise ValueError(
+            "Claude returned an empty review."
+        )
 
     return review_text
