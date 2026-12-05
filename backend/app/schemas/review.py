@@ -11,3 +11,9 @@ class ReviewResponse(BaseModel):
     pull_request_id: int
     status: str
     summary: Optional[str] = None
+
+
+class CodeReviewRequest(BaseModel):
+    code: str
+    language: str = "Python"
+    filename: str = "main.py"

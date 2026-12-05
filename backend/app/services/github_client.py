@@ -64,3 +64,36 @@ def get_pull_request_files(full_name: str, pr_number: int):
         ]
     finally:
         client.close()
+
+
+def post_github_review_comment(
+    full_name: str,
+    pr_number: int,
+    filename: str,
+    line_number: int,
+    comment: str
+):
+    client = get_github_client()
+
+    try:
+        repository = client.get_repo(full_name)
+        pull_request = repository.get_pull(pr_number)
+
+        commit = repository.get_commit(pull_request.head.sha)
+
+        pull_request.create_review_comment(
+            body=comment,
+            commit=commit,
+            path=filename,
+            line=line_number,
+            side="RIGHT"
+        )
+
+        return {
+            "success": True,
+            "filename": filename,
+            "line_number": line_number
+        }
+
+    finally:
+        client.close()

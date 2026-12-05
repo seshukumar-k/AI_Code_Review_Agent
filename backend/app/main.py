@@ -27,7 +27,12 @@ app = FastAPI(
 # Allow the React frontend to communicate with the backend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:5174",
+        "http://127.0.0.1:5174",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -55,7 +60,7 @@ def root():
     }
 
 
-# Direct code review using OpenAI
+# Direct code review using the configured AI service
 @app.post("/api/v1/reviews/code", tags=["Reviews"])
 async def review_code_endpoint(
     request: CodeReviewRequest,
